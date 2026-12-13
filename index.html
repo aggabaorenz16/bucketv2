@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d5e3df">
+  <title>Our Bucket List</title>
+  <script src="theme.js"></script>
+  <link rel="preload" href="vendor/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/sweetalert2.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="login" class="gate" hidden>
+    <div class="card">
+      <h1>Our bucket list</h1>
+      <p>Ten goals a year, agreed by both of us.</p>
+      <form id="login-form" novalidate>
+        <label for="password">Password</label>
+        <input id="password" type="password" inputmode="numeric" autocomplete="current-password" required>
+        <button class="primary">Open the list</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="loading" class="gate" hidden>
+    <div class="card">
+      <h1>Opening your list…</h1>
+    </div>
+  </main>
+
+  <main id="names" class="gate" hidden>
+    <div class="card">
+      <h1>Who is this list for?</h1>
+      <form id="names-form" novalidate>
+        <label for="name-0">First person</label>
+        <input id="name-0" class="p0" maxlength="20" autocomplete="off" required>
+        <label for="name-1">Second person</label>
+        <input id="name-1" class="p1" maxlength="20" autocomplete="off" required>
+        <button class="primary">Save names</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="who" hidden>
+    <div class="who-card">
+      <h1>Who’s here?</h1>
+      <div id="who-tracker" class="mini" aria-hidden="true"></div>
+      <p id="who-summary"></p>
+      <button id="edit-names" class="link">Change names</button>
+    </div>
+    <div class="people">
+      <button class="person p0" data-person="0"></button>
+      <button class="person p1" data-person="1"></button>
+    </div>
+  </main>
+
+  <div id="app" hidden>
+    <header>
+      <p><span id="me-mark" class="mark signed" aria-hidden="true"></span><span id="me-name"></span></p>
+      <div class="menu">
+        <button type="button" class="theme-toggle">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+        </button>
+        <button id="switch" class="link">Switch<span class="wide"> person</span></button>
+        <button id="logout" class="link">Lock</button>
+      </div>
+    </header>
+    <main class="layout">
+      <section class="panel" aria-label="Year and new goal">
+        <div class="overview">
+          <div class="year">
+            <button id="prev" aria-label="Previous year">←</button>
+            <h1 id="year"></h1>
+            <button id="next" aria-label="Next year">→</button>
+          </div>
+          <div id="tracker" aria-hidden="true"></div>
+          <p id="summary" aria-live="polite" tabindex="-1"></p>
+        </div>
+        <form id="add-form" novalidate>
+          <label id="goal-label" for="goal-text"></label>
+          <input id="goal-text" maxlength="120" autocomplete="off" required>
+          <button class="primary">Add goal</button>
+        </form>
+        <p id="full" hidden>All ten spots are taken this year.</p>
+      </section>
+      <div id="groups"></div>
+    </main>
+  </div>
+
+  <button type="button" class="theme-toggle floating">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+  </button>
+
+  <p id="offline" role="status" hidden>Not connected. Trying again…</p>
+
+  <script src="vendor/sweetalert2.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
